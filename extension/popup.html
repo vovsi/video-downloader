@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <strong>Video Downloader</strong>
+    <span id="host" class="muted">проверка host…</span>
+  </header>
+
+  <section>
+    <div id="name" class="name"></div>
+    <div class="row">
+      <button id="dlSelected" class="primary" disabled>⬇ Скачать выбранное</button>
+      <button id="dlPage" title="Отдать URL страницы в yt-dlp (YouTube, Vimeo и др.)">Страница → yt-dlp</button>
+    </div>
+    <details>
+      <summary>Найденные потоки (<span id="streamCount">0</span>)</summary>
+      <ul id="streams"></ul>
+    </details>
+  </section>
+
+  <section>
+    <div class="row between">
+      <strong>Загрузки</strong>
+      <button id="clear" class="link">очистить</button>
+    </div>
+    <ul id="jobs"></ul>
+  </section>
+
+  <details>
+    <summary>Настройки</summary>
+    <label>Папка <input id="outDir" placeholder="~/Downloads/Videos"></label>
+    <label>Качество
+      <select id="quality">
+        <option value="best">Лучшее</option>
+        <option value="1080">до 1080p</option>
+        <option value="720">до 720p</option>
+        <option value="480">до 480p</option>
+        <option value="audio">Только звук</option>
+      </select>
+    </label>
+    <label>Cookies из браузера
+      <select id="cookiesFromBrowser">
+        <option value="">не использовать</option>
+        <option value="chrome">chrome</option>
+        <option value="brave">brave</option>
+        <option value="firefox">firefox</option>
+        <option value="safari">safari</option>
+      </select>
+    </label>
+    <label>Параллельных фрагментов <input id="concurrentFragments" type="number" min="1" max="32"></label>
+  </details>
+
+  <script src="popup.js"></script>
+</body>
+</html>
